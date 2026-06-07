@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>タスク達成ゲーム時間アプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>タスク達成ゲーム時間アプリ</h1>
+
+    <section class="card">
+      <h2>現在の状況</h2>
+      <div class="status-grid">
+        <div>
+          <p class="label">現在の点数</p>
+          <p class="value"><span id="score">0</span> 点</p>
+        </div>
+        <div>
+          <p class="label">クリア数</p>
+          <p class="value"><span id="clearCount">0</span> 個</p>
+        </div>
+        <div>
+          <p class="label">獲得ゲーム時間</p>
+          <p class="value"><span id="gameTime">0時間0分</span></p>
+        </div>
+      </div>
+
+      <div class="gauge-area">
+        <p>10点ゲージ</p>
+        <div class="gauge">
+          <div id="gaugeFill" class="gauge-fill"></div>
+        </div>
+        <p class="small-text">あと <span id="remainingScore">10</span> 点でゲーム時間 +1時間</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>タスクを保存</h2>
+      <p class="small-text">タスク名と難しさを決めて保存できます。保存したタスクはブラウザに残ります。</p>
+      <div class="form-row">
+        <input id="taskName" type="text" placeholder="例：英単語を10個覚える">
+        <select id="difficulty">
+          <option value="small">小：1点</option>
+          <option value="medium">中：3点</option>
+          <option value="large">大：5点</option>
+        </select>
+        <button id="addTaskButton">保存</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>保存済みタスク一覧</h2>
+      <div id="taskList" class="task-list"></div>
+    </section>
+
+    <section class="card danger-zone">
+      <h2>リセット</h2>
+      <div class="button-row center">
+        <button id="resetProgressButton" class="reset-button">点数・時間だけリセット</button>
+        <button id="resetAllButton" class="reset-button dark">すべてリセット</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
